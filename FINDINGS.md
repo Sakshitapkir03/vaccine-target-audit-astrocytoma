@@ -123,9 +123,13 @@ astrocytoma cohort.
 ## FINDING 5 — One T-cell response cannot be credited to its peptide · HOLDS
 
 Peptides were tested in pools, so a result belongs to the pool. Of ten peptides
-with a response, nine were alone in their pool. One — RFC1, peptide 13 —
-appears only in a pool of three. Peptide 3 is the same RFC1 mutation and showed
-no response at any draw.
+with a response, nine were alone in their pool.
+
+RFC1 peptide 13 is the informative case. Its single response, at V7, came in a
+pool with peptides 14 and 17. It was then tested **alone** at V10 and V13 and
+showed no response either time. Peptide 3, the same RFC1 mutation, showed none
+at any draw. So the V7 signal most likely came from peptide 14 or 17, both of
+which respond peptide-specifically elsewhere.
 
 Checked: per-draw pool counts reproduce the lab's published totals exactly:
 CD4/CD8 responding pools V3 1/1 of 7, V7 4/2 of 10, V10 7/2 of 13, V13 4/1 of 16.
