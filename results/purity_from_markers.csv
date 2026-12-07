@@ -1,4 +1,0 @@
-variant,VAF,reads,mutant_copies,tumour_CN,purity,purity_lo,purity_hi,basis
-ATRX c.662+2T>C,0.8,495,1,1,0.8,0.763,0.833,"X-linked, male: hemizygous, no wild-type allele"
-TP53 p.R273C,0.84,1335,2,2,0.84,0.819,0.859,copy-neutral LOH of 17p; wild-type allele lost
-IDH1 p.R132H,0.35,661,1,2,0.7,0.629,0.774,"heterozygous, chr2 not among the reported losses"
