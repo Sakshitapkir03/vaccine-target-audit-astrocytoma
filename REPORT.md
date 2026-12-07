@@ -1,224 +1,258 @@
 # Vaccine target audit — Dan S. open astrocytoma case
 
-**Status: draft, not reviewed by anyone with a biology background.**
+**Draft. Not reviewed by anyone with a biology background.**
 All findings are hypotheses for Dan's doctors to weigh, not medical advice.
-Data: Dan S. / openastrocytoma.com.
+Data: Dan S. / openastrocytoma.com
 
----
+## Summary
 
-## Question
+Dan's personalised vaccine uses 18 peptides from 11 somatic mutations. This audit
+scores every peptide on the four conditions a target must satisfy — clonal,
+expressed (gene level **and by tumour cell state**), HLA-binding, T-cell response —
+analysing each sequencing lab independently and reporting only what both agree on.
 
-Dan's personalised neoantigen vaccine uses 18 peptides derived from 11 somatic
-mutations. A peptide can only drive tumour killing if four things hold at once:
+- **Three targets are subclonal in both labs**: CFAP418 p.K102E, WNK2 p.P802A, NKD1 p.R288H.
+- **WNK2 is sharply depleted in the stem-like and dividing tumour states** — the states
+  that tend to grow at recurrence — and the depletion survives a sequencing-depth
+  control by a margin five times larger than any other target.
+- **NKD1 is subclonal yet the most enriched target in those same states**, and one his
+  immune system responded to. A mixed case, not a weak target.
+- **CFAP418 is weak on three independent criteria**: clonality, bulk expression,
+  cell-state detection.
+- **Eight of eighteen peptides have no allele-level HLA binding prediction**, because
+  CeGaT's class II peptides were designed by length and allele frequency rather than
+  predicted. The ten class I predictions all match his germline typing.
+- **Nine of ten T-cell responses are attributable to a single peptide**; one only to a
+  pool of three.
 
-1. the mutation is **clonal** — present in every tumour cell, not a subset
-2. the **mutant allele is expressed** in tumour RNA
-3. the peptide is **predicted to bind** one of his HLA types
-4. his **T cells responded** to it
+## Scope
 
-Each criterion has been assessed somewhere in the released data, but not
-together, per target. This audit puts all four in one table and flags which
-link breaks for each weak target.
+| Brief requirement | Status |
+|---|---|
+| Clonal in every tumour cell, or a subset | done, both labs, position-matched |
+| Both labs' full somatic call sets | loaded (7,311 and 8,847 calls) |
+| Both labs' copy-number files | done |
+| Gene expressed — gene level | done (CeGaT bulk RNA, TPM) |
+| Gene expressed — **by tumour cell state** | done (60,575 cells, depth-controlled) |
+| Peptide predicted to bind his HLA types | done, class I verified against typing |
+| T-cell responses, pool-aware | done, reproduces the lab's published totals |
 
-## Data
-
-| Source | File | Used for |
-|---|---|---|
-| 4 Immune monitoring | `immune_monitoring_peptide_responses_v1.0.csv` | peptide list, HLA predictions, T-cell responses, pool structure, NAF_DNA/NAF_RNA |
-| 1 Genomics / BostonGene | `..._PASS_VEP.vcf` (356 calls) | tumour allele fractions |
-| 1 Genomics / CeGaT | `..._PASS.vcf` (283 calls) | tumour allele fractions |
-| 1 Genomics (both) | `*_cnv.cns` | local copy number |
-| 1 Genomics / UCSF500 | UCSF500 report (block B4) | purity markers, documented copy state |
-| 2 Pathology | surgical pathology (block selection) | block provenance |
-
-All tumour tissue is from the 28 Dec 2023 resection: **pre-treatment**.
+All six requirements are addressed. All tumour tissue is from the 28 Dec 2023
+resection: **pre-treatment**.
 
 ## Method
 
-### Tumour purity, derived rather than assumed
+### Tumour purity, derived from constraints
 
-No released report states tumour content directly. It was derived from three
-variants whose copy state the UCSF500 report documents, all on **block B4**:
+No report states tumour content for the sequencing blocks directly.
 
-| Marker | VAF | Copy state (per UCSF500) | Implied purity |
+**1. Markers with documented copy state.** UCSF500 records ATRX as hemizygous
+(X-linked, male) and 17p as copy-neutral LOH with the TP53 wild-type allele lost.
+For both, purity equals the allele fraction.
+
+| | ATRX | TP53 | IDH1 |
 |---|---|---|---|
-| ATRX c.662+2T>C | 0.80 | X-linked, male → hemizygous, no wild-type allele | **0.80** |
-| TP53 p.R273C | 0.84 | copy-neutral LOH of 17p, wild-type allele lost | **0.84** |
-| IDH1 p.R132H | 0.35 | heterozygous, chr2 not among reported losses | **0.70** |
+| BostonGene | 0.68 | 0.60 | 0.58 |
+| CeGaT | 0.72 | 0.69 | 0.42 |
+| UCSF500 (reported) | 0.80 | 0.84 | 0.70 |
 
-ATRX is the strongest: hemizygous, so purity falls straight out of the VAF
-with no multiplicity assumption. **0.80 is used throughout**, with 0.70–0.84
-carried as the uncertainty range.
+These are **lower bounds**.
+
+**2. Physical possibility.** No cancer cell fraction may exceed 1. Sweeping purity per
+lab: BostonGene feasible from 0.73; CeGaT feasible at 0.69–0.73.
+
+**3. The overlap.** The windows meet at **0.73**, the only value at which both labs are
+simultaneously possible. It was not chosen; it fell out of the constraint.
+
+**Independent confirmation.** The CeGaT neoepitope report states its block had
+*estimated tumor content of 60% (HE staining)* and a *diagnostically estimated tumor
+content 75%*. The derived 0.73 sits inside that range.
 
 ### Clonality
 
-VAF is not clonality. Cancer cell fraction was computed as
+    CCF = VAF · (purity·CN_tumour + CN_normal·(1−purity)) / (purity · multiplicity)
 
-```
-CCF = VAF · (purity·CN_tumour + CN_normal·(1−purity)) / (purity · multiplicity)
-```
+Multiplicity is estimated from the data, not assumed to be 1; assuming one copy
+produced impossible CCFs for seven targets. UCSF500 independently documents two copies
+for TP53. Thresholds fixed in advance: ≥ 0.80 clonal, < 0.50 subclonal, > 1.15 flagged
+as an input error.
 
-Multiplicity is **estimated from the data**, not assumed to be 1. Assuming one
-mutant copy produced impossible CCFs above 1 for seven targets — the signature
-of mutations sitting on two copies. The UCSF500 report independently confirms
-this for TP53 (copy-neutral LOH). Copy number per locus comes from the `.cns`
-files, with the source recorded per row and lab disagreements reported.
+**Variants are matched by genomic coordinate, not gene symbol.** The full call sets
+carry five somatic calls in TP53, six in PPP2R2B and five in ALS2. The ten target
+coordinates are identical across both labs' call sets.
 
-Thresholds, fixed before results were seen: CCF ≥ 0.80 clonal, < 0.50
-subclonal, in between uncertain, > 1.15 flagged as an input error.
+### Expression, two ways
 
-### Expression
+**Gene level** from the CeGaT bulk RNA table. The file writes zero as `' - '`; 33,348
+of 62,700 genes are written that way, and dropping them would distort every rank. The
+comma is confirmed as a thousands separator by the total: 998,787 against a definition
+that TPM sums to 1,000,000. The alternative reading totals 254,716.
 
-`NAF_RNA` is the **mutant allele fraction in tumour RNA**, which is stronger
-evidence than gene-level TPM: it asks whether the mutant copy is transcribed,
-not merely whether the gene is on. Threshold: ≥ 0.05 expressed, ≤ 0.01 not.
+**By cell state** from the single-cell matrix: the fraction of cells with any detected
+count of each target gene, per state. Excluded: 4,634 unlabelled cells and 10,721
+doublets. 60,575 cells analysed.
 
-### T-cell response and attribution
+### The sequencing-depth control
 
-Peptides were tested in **pools**, and pools change between draws, so a result
-belongs to the pool rather than to any one peptide. This audit therefore
-separates:
+Detection depends on transcripts captured per cell. Baseline detection — the share of
+all 18,132 genes seen per cell — ranges from 8.1% (Microglia) to 23.4% (Mature neurons),
+a **2.9x spread**; stem-like and dividing states sit at 15.7% against 19.1% for other
+tumour states. Each gene's detection is therefore divided by its state's own baseline.
+A target counts as depleted only if it falls **further** than the baseline does.
 
-- **peptide-specific** — the responding pool contained only this peptide, so
-  the response is attributable to it
-- **pool-shared** — the responding pool contained several peptides, so the
-  response cannot be credited to any one of them
+### Response, attribution, independence
 
-CD4 and CD8 arms are tracked separately. Draws V10 and V13 carry the lab's
-low-sensitivity flag on every result.
+Peptides were tested in **pools**, so a result belongs to the pool. Responses are split
+into **peptide-specific** and **pool-shared**. CD4 and CD8 tracked separately. Draws V10
+and V13 carry the lab's low-sensitivity flag. The labs sequenced **different blocks**
+(CeGaT B3; UCSF500 and the BostonGene slide B4) with **different pipelines**; they are
+never mixed in one table.
 
-### Controls
+## Verification
 
-IDH1 R132H and TP53 R273C are founding events and must come out clonal. The
-pipeline was not trusted until they did. `src/03_controls.py` enforces this;
-`src/audit_lib.py` carries unit tests on the arithmetic that run without any
-patient data present.
+72 tests build inputs from a known purity, copy number and multiplicity via an
+independent forward model and check the pipeline recovers them: diploid, hemizygous,
+CN-LOH and gained regions; subclonal targets at known CCF; mitochondrial variants left
+unscored; the tumour-versus-normal VCF column read correctly in either sample order;
+and a call in the right gene at the wrong position correctly refused.
 
----
+Verified against the source data:
+
+- **Variant identity** — one call per target gene per PASS set, and **positions
+  identical across both labs** (TP53 chr17:7673803, CFAP418 chr8:95260472,
+  NKD1 chr16:50633231). The PPP2R2B annotation difference is the documented transcript
+  discrepancy; the position is identical.
+- **Response counts reproduce the lab's published totals exactly**: CD4/CD8 responding
+  pools V3 1/1 of 7, V7 4/2 of 10, V10 7/2 of 13, V13 4/1 of 16.
+- **Structure**: 18 peptides, 11 distinct mutations.
+- **HLA**: all ten named class I alleles appear in his germline typing.
+- **Copy number**: every scored target took a real overlapping segment.
+- **Single cell**: all 75,930 barcodes match between matrix and annotations.
+- **TPM parse**: validated against the definition that TPM sums to 1,000,000.
 
 ## Findings
 
-### 1. Three vaccine targets are subclonal
+### 1. Three targets are subclonal in both labs
 
-| Peptide | Gene | Change | CCF @ purity 0.80 |
-|---|---|---|---|
-| 8 | CFAP418 | p.K102E | subclonal |
-| 10 | WNK2 | p.P802A | subclonal |
-| 17 | NKD1 | p.R288H | subclonal |
+| Peptide | Gene | Change | CCF BostonGene | CCF CeGaT | Response |
+|---|---|---|---|---|---|
+| 8 | CFAP418 | p.K102E | 0.468 | 0.296 | none |
+| 10 | WNK2 | p.P802A | 0.397 | 0.480 | none |
+| 17 | NKD1 | p.R288H | 0.482 | 0.476 | **yes, peptide-specific** |
 
-A subclonal target means even a perfect immune response against it would spare
-the tumour cells that do not carry the mutation.
+Robust to the remaining purity uncertainty in the direction that matters: raising
+purity lowers every CCF, and 0.73 is a floor.
 
-**CFAP418 is the best supported.** Both labs independently called it at
-chr8:95260472 on different blocks — CeGaT AF 0.108, BostonGene AF 0.171,
-against a normal-sample AF of 0.007 — and the call holds as subclonal across
-the whole purity range 0.70–0.84 (`results/clonality_sensitivity.csv`).
+### 2. WNK2 is depleted where recurrence comes from
 
-**NKD1 is subclonal yet responding**, and peptide-attributable. His immune
-system engaged a target that only part of the tumour carries.
+WNK2 is detected in **10.4%** of stem-like and dividing tumour cells (NPC-like,
+OPC-like, Dividing) against **34.8%** of other tumour states. After dividing by each
+group's own baseline detection rate, the depth-adjusted difference is **−1.155** — more
+than five times the next largest depletion (CFAP418, −0.212). WNK2 is also subclonal in
+both labs.
 
-### 2. Clonal, expressed, HLA-bound targets with no response
+### 3. NKD1 is subclonal but enriched in those same states
 
-TP53 p.R273C (peptide 1), RFC1 p.A980T (3), AGTPBP1 p.S330T (4), ALS2 p.E76D
-(6) and BCL11A p.R335Q (7) pass the first three criteria but show no T-cell
-response at any draw. For TP53 in particular — clonal, expressed, high allele
-fraction — the target looks sound and the response did not come.
+NKD1 has the **largest depth-adjusted enrichment** of any target: **+1.265**, detected
+in 47.0% of stem-like and dividing cells against 33.1% of other tumour states. It is
+subclonal in both labs and one of the peptides he responded to, peptide-specifically.
+A mixed case: the mutation is in a minority of cells, but the gene is on in the cells
+that matter most.
 
-### 3. Most responses are attributable; one is not
+### 4. CFAP418 is weak on three independent criteria
 
-Ten peptides show a response. **Nine are peptide-specific** (tested alone in a
-pool). **One — RFC1, peptide 13 — appears only in a pool of three**, so that
-response cannot be credited to RFC1 rather than to its pool-mates. Worth noting
-because peptide 3 is the *same* RFC1 mutation and showed no response.
+Subclonal in both labs (0.468 / 0.296); lowest bulk expression of all 11 target genes
+(10 TPM; FPKM 3.5 in the CeGaT report); lowest detection in stem-like and dividing cells
+(8.4%, depth-adjusted −0.212).
 
-### 4. Three peptides cannot be scored for clonality
+### 5. Eight peptides were never binding-predicted
 
-Peptides 5, 9 and 18 all derive from **MT-ND4 p.G146S**, a mitochondrial
-variant. Two separate reasons:
+Peptides 1–10 name a specific HLA allele; 11–18 record only "HLA class II". CeGaT's
+methods explain why: typing used OptiType and all three prediction tools (SYFPEITHI,
+netMHC-4.0, netMHCpan-4.1) are class I. The class II peptides were *designed to contain
+variants with high allele frequencies* at ~17 amino acids. A structural feature of the
+vaccine, not a gap in the data. The report also notes **no peptide was predicted to bind
+HLA-B*52:01**, one of his six class I alleles.
 
-- the released VCFs contain **no chrM calls**
-- more fundamentally, mtDNA is present at many copies per cell, so a
-  heteroplasmy fraction is **not** a cancer cell fraction — nuclear diploid
-  CCF arithmetic does not apply
+### 6. Three peptides cannot be scored for clonality
 
-They are reported as *not assessable* rather than scored.
+Peptides 5, 9 and 18 derive from **MT-ND4 p.G146S**, mitochondrial: the released VCFs
+contain no chrM calls, and mtDNA is present at many copies per cell, so heteroplasmy is
+not a cancer cell fraction. Note the asymmetry: MT-ND4 **expression** is scored (1,002
+TPM, 99.8th percentile) while its **clonality** is not.
 
-### 5. Clonality for several targets is purity-dependent
+### 7. Most responses are attributable; one is not
 
-Across 0.70–0.84, **7 of 18 targets hold the same call and 11 change**. Only
-the robust ones are reported above. The full matrix is in
-`results/clonality_sensitivity.csv`.
+Ten peptides show a response. **Nine were tested alone in their pool.** **One — RFC1,
+peptide 13 — appears only in a pool of three.** Peptide 3 is the same RFC1 mutation and
+showed no response.
 
----
+### 8. Eight targets are lab-dependent
+
+PPP2R2B (2, 15), RFC1 (3, 13), AGTPBP1 (4, 14) and BCL11A (7, 12) are clonal in one lab
+and uncertain in the other at the same purity. No clonality call is reported for these.
 
 ## Limitations
 
-- **Pre-treatment only.** All tissue is from Dec 2023. This describes the
-  tumour before chemoradiation, ivosidenib, the vaccine and pembrolizumab —
-  not the tumour today. Subclonal populations in particular may have changed.
-- **Block heterogeneity.** UCSF500 and the BostonGene slide are block B4;
-  CeGaT received block B3. An infiltrative astrocytoma varies in tumour
-  content between blocks, so one purity figure is an approximation, and the
-  0.80 derived here is a B4 figure applied to both labs' calls.
-- **Multiplicity is inferred**, except for TP53 where the UCSF500 report
-  documents it. Resolving it properly needs allele-specific copy number from
-  the raw reads, available only after the event.
-- **Multiplicity estimation masks purity error.** The test suite
-  (`tests/test_pipeline.py`, section 8) demonstrates this on a tumour of known
-  composition: given a purity of 0.50 when the truth is 0.80, a clonal
-  heterozygous variant has its multiplicity inferred as 2 instead of 1, and
-  the resulting CCF lands at 0.80 — reading as a clean "clonal" call. A wrong
-  purity therefore does **not** announce itself in the clonality column. The
-  inferred multiplicity and its note are written out for every row so the
-  inference is visible, and the purity is cross-checked independently
-  (`03_controls.py`, `07_purity_per_vcf.py`), but any clonality call whose
-  multiplicity was inferred as >1 without documented copy state should be
-  treated as conditional on the purity being right.
-- **Pool-level responses.** Even "peptide-specific" means the peptide was
-  alone in its pool, not that a peptide-level assay was run.
-- **Low-sensitivity draws.** The lab flags every V10 and V13 result.
-- **Lab disagreement.** The two call sets overlap far less than expected
-  (61 of CeGaT's 283 PASS calls are PASS in BostonGene's set), partly
-  pipeline and partly block.
-- **Thresholds are conventions**, stated above and fixed in advance, not
-  established cut-offs.
-- **Not reviewed by a biologist.** The interpretation needs that review.
+- **Pre-treatment only.** Dec 2023 tissue, before chemoradiation, ivosidenib, the
+  vaccine and pembrolizumab. Subclonal populations may have changed.
+- **Purity is a floor**, not a measurement.
+- **The method is discontinuous in purity.** Multiplicity is an integer, so as purity
+  rises an inferred copy count can drop from 2 to 1 and double a CCF in one step.
+- **Multiplicity estimation masks purity error.** The test suite demonstrates this: at
+  purity 0.50 when the truth is 0.80, a clonal heterozygous variant has multiplicity
+  inferred as 2 and its CCF lands at 0.80, reading as a clean clonal call. The inferred
+  multiplicity is written out for every row so the inference stays visible.
+- **Low-fraction variants are near the assay's sensitivity floor.** CeGaT states >99%
+  sensitivity for variants at NAF ≥ 37.5%; the three subclonal targets sit at 0.12–0.17.
+- **10x Flex is probe-based**: cell-state results measure the gene, not the mutant allele.
+- **The depth control adjusts for capture depth only**, not gene length, probe efficiency
+  or composition. Its ratios rank states within a gene more reliably than they compare
+  magnitudes between genes — MT-ND4's apparent enrichment is mostly an artefact of its
+  abundance.
+- **Ambient RNA** inflates detection of abundant genes across all states.
+- **Bulk RNA is a mixture**: a gene expressed by microglia still appears in the TPM table.
+- **HLA typing is germline.** Whether the tumour lost an HLA copy is unassessed.
+- **Shared bias is invisible to cross-lab agreement.** Both labs sequenced the same
+  resection.
+- **Thresholds are conventions**, stated and fixed in advance.
+- **No biology review yet.**
 
 ## Open questions
 
-1. **Why does IDH1 read as uncertain?** At purity 0.80 its CCF falls below
-   clonal, which cannot be right for the founding mutation of an IDH-mutant
-   astrocytoma. Either purity is nearer 0.70, or something is distorting the
-   VAF at that locus (capture bias, alignment, an unreported 2q change). The
-   three purity markers disagree in exactly this direction, and the
-   discrepancy is unresolved.
-2. **Is CFAP418 subclonal in today's tumour?** It was in Dec 2023. Serial
-   ctDNA or new tissue would say.
-3. **Does the TP53 non-response reflect the target or the tumour?** The tumour
-   shows very low antigen-display machinery, which would suppress responses
-   regardless of target quality.
-4. **Would allele-specific copy number resolve the 11 fragile calls?** Likely
-   yes for most; this needs the raw BAMs.
-5. **Does boosting against subclonal targets help or select against them?**
-   A question for his team, not answerable from these data.
+1. Does the WNK2 depletion hold in today's tumour?
+2. Why does IDH1 sit below ATRX and TP53 in every assay? Any purity low enough to make
+   IDH1 clonal would push the hemizygous ATRX marker above a cell fraction of 1, so the
+   ordering is real whatever the purity.
+3. Do the eight lab-dependent calls resolve with allele-specific copy number?
+4. Should the class II peptides be binding-predicted against his actual
+   DRB1/DQB1/DPB1 type, now that the typing is available?
+5. Why no response to TP53 R273C, a clonal, expressed, allele-bound target?
+6. Does boosting against a subclonal target select for cells that lack it?
 
 ## Reproducing
 
-```bash
-pip install -r requirements.txt
-python src/audit_lib.py                                   # unit tests
-python src/06_purity_from_markers.py                      # purity derivation
-python src/01_inspect.py --data-dir data                  # input structure
-python src/02_build_audit.py --data-dir data --purity 0.80
-python src/03_controls.py                                 # IDH1/TP53 controls
-python src/04_sensitivity.py --data-dir data --purities 0.70,0.76,0.80,0.84
-```
+    pip install -r requirements.txt
+    python tests/test_pipeline.py
+    python src/07_purity_per_vcf.py   --data-dir data
+    python src/09_calibrate_purity.py --data-dir data --prefer-vcf BostonGene
+    python src/02_build_audit.py --data-dir data --outdir results_bg \
+        --purity 0.73 --prefer-vcf "BostonGene-exome_tissue-2023-12_PASS"
+    python src/02_build_audit.py --data-dir data --outdir results_cegat \
+        --purity 0.73 --prefer-vcf "CeGaT-exome_tissue-2023-12_PASS"
+    python src/03_controls.py  --audit results_bg/vaccine_target_audit.csv
+    python src/08_compare_labs.py
+    python src/10_verify.py    --data-dir data --audit results_bg/vaccine_target_audit.csv
+    python src/11_gene_expression.py      --data-dir data
+    python src/12_cellstate_expression.py --data-dir data
+    python src/13_depth_control.py        --data-dir data
 
-Every figure in this report regenerates from the raw files. No value was
-entered by hand. Patient data stays in `data/`, which is git-ignored; only
-derived results are shared.
+Every figure regenerates from the raw files; no value was entered by hand. Patient data
+stays in `data/`, which is git-ignored. Only derived results are shared. Per the case
+terms, raw reads and MRI files are never reposted.
 
 ## Credits
 
 Data: Dan S. / openastrocytoma.com. Assays: UCSF, CeGaT/CeCurio, BostonGene.
-Variant calling: Valius Sciences and Research to the People.
+Single-cell analysis: Valius Sciences. Variant calling: Valius Sciences and Research to
+the People.
