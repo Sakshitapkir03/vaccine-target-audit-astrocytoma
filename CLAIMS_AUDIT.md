@@ -90,3 +90,38 @@ background colour, the claims were removed from every write-up.
 **No one with biology training has reviewed any of this.** No file closes this
 gap. Every interpretation is unreviewed, and that is the largest remaining
 limitation.
+
+## Corrections after cross-checking the second lab's expression table
+
+Added after reading `DanS_valius_integrated_gene_expression_data.xlsx`, which
+had been in the shared folder throughout and gives TPM plus percentiles against
+BostonGene's own astrocytoma cohort.
+
+**"CFAP418 has the lowest bulk expression of the eleven target genes."**
+Withdrawn. It rested on CeGaT's TPM alone, and CFAP418 is absent from
+BostonGene's expression table (as is MT-ND4), so it cannot be cross-checked.
+
+**Any implication that WNK2 is weak on expression grounds.** Withdrawn. WNK2
+sits at the 36th percentile among astrocytomas in BostonGene's cohort —
+mid-range. Its only expression-related distinction is how it is distributed
+across tumour cell states, which is a separate claim.
+
+**The two labs' expression values are not comparable on an absolute scale.**
+BostonGene's TPM runs 0.08x to 0.67x CeGaT's across all nine genes both
+measure, every one lower — a normalisation difference between pipelines, not
+noise. No absolute TPM threshold is meaningful here, so the brief's criterion
+"is the gene expressed" is better answered by the cohort percentile:
+RFC1 3rd, IDH1 4th, PPP2R2B 16th, NKD1 18th, TP53 34th, WNK2 36th, ALS2 86th,
+AGTPBP1 93rd, BCL11A 95th.
+
+Copy number is 2 for all nine in this table too — a third independent
+confirmation of the `.cns` lookups.
+
+## Note on the earlier framing
+
+An earlier version of this file presented the corrections as evidence that the
+verification worked. That was the wrong emphasis. The largest error — asserting
+that tumour content was not stated, and deriving a purity on that basis — was
+not caught by any check in the pipeline. The reports stating it had been
+available from the start and had not been opened. It was caught by being asked
+whether the claim had been verified.
