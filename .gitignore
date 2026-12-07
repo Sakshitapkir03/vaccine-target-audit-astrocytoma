@@ -1,0 +1,18 @@
+# Patient data NEVER leaves this machine.
+data/
+*.vcf
+*.cns
+*.h5
+*.xlsx
+*.pdf
+*.cloupe
+*.nii
+*.nii.gz
+immune_monitoring*.csv
+Lab-results*
+Clinical-notes*
+
+venv/
+__pycache__/
+*.pyc
+.DS_Store
