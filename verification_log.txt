@@ -1,0 +1,89 @@
+
+[1m=== 1. Arithmetic: 72 tests against synthetic tumours of known composition ===[0m
+All stages recover known ground truth. The pipeline is sound;
+whether the INPUTS (purity, copy number) are right is a separate
+question that src/03_controls.py and src/07_purity_per_vcf.py ask.
+
+[1m=== 2. Purity stated by each lab (read from the reports, not derived) ===[0m
+   BostonGene Tumor Portrait : 66% (NGS), block S23-42259 B4
+   CeGaT neoepitope report   : 60% (HE), 75% diagnostic, block B3
+
+[1m=== 3. Audit at the lab-stated purity 0.66 (BostonGene VAFs) ===[0m
+
+[1m=== 4. Audit at 0.73 (the derived floor), both labs ===[0m
+gene       CCF@0.66        call  CCF@0.73        call
+WNK2          0.439   subclonal     0.397   subclonal
+CFAP418       0.518   uncertain     0.468   subclonal
+NKD1          0.533   uncertain     0.482   subclonal
+TP53          0.908      clonal     0.821      clonal
+ALS2          1.103      clonal     0.997      clonal
+IDH1          0.873      clonal     0.789   uncertain
+
+  -> only WNK2 is subclonal at BOTH purities
+
+[1m=== 5. Copy number at the three loci (must be 2) ===[0m
+  WNK2 chr9:93258952
+    data/DanielS_December_2023_BG_cnv.cns: cn=0.0000002
+    data/DanielS_December_2023_CeGaT_cnv.cns: cn=0.02492382
+  CFAP418 chr8:95260472
+    data/DanielS_December_2023_CeGaT_cnv.cns: cn=0.1585772
+  NKD1 chr16:50633231
+    data/DanielS_December_2023_BG_cnv.cns: cn=0.0000002
+    data/DanielS_December_2023_CeGaT_cnv.cns: cn=0.0293232
+
+[1m=== 6. WNK2 read depth (must be well supported, zero in normals) ===[0m
+  BG    NORMAL=0/0:200,0:0.007284:200:75,0:55,0:135,0:110,90,0,0
+  BG    TUMOR =0/1:535,86:0.145:621:165,27:126,21:299,50:278,257,44,42
+  CeGaT NORMAL=176:176,0:0:0:0
+  CeGaT TUMOR =234:193,41:0.1752:41:0.1752
+
+[1m=== 7. Lab disagreement: are contested variants PASS in both? ===[0m
+  PPP2R2B: BG=PASS  CeGaT=PASS
+  RFC1: BG=PASS  CeGaT=PASS
+  AGTPBP1: BG=PASS  CeGaT=PASS
+  BCL11A: BG=PASS  CeGaT=PASS
+
+[1m=== 8. Controls, cross-lab comparison, verification ===[0m
+controls passed — inputs are self-consistent
+NOTE: this does not prove the purity is correct, only that the
+documented-copy-state markers agree and nothing is impossible.
+  cross-lab comparison written
+
+[1m=== 9. Gene-level expression (TPM parse must sum to ~1,000,000) ===[0m
+PARSE CHECK — TPM is defined so all genes sum to 1,000,000
+  comma = thousands separator    total 998,787
+  comma = decimal point          total 254,716
+
+  chosen: comma = thousands separator, total 998,787 (0.1% from 1,000,000)
+  ok — the parse is consistent with the definition of TPM
+
+
+[1m=== 10. Cell-state labels: enrichment for own markers (>=1.5x required) ===[0m
+AC-like                      n=  9538  own  72.8%  other  55.2%  enrichment  1.32x
+Astrocytes                   n=   969  own  87.9%  other  43.6%  enrichment  2.02x
+Dividing                     n=  2256  own  57.9%  other   3.0%  enrichment 19.44x
+MES-like                     n=  3627  own  69.2%  other  23.4%  enrichment  2.96x
+Mature neurons               n=  1073  own  78.1%  other  11.6%  enrichment  6.76x
+Mature oligodendrocytes      n=  6184  own  90.1%  other  46.1%  enrichment  1.95x
+Microglia                    n= 13622  own  66.1%  other  20.1%  enrichment  3.29x
+NPC-like                     n= 12262  own  34.5%  other  25.2%  enrichment  1.37x
+OPC-like                     n= 10023  own  75.8%  other  47.7%  enrichment  1.59x
+T / NK cells                 n=   180  own  40.8%  other   0.5%  enrichment 86.60x
+Vascular endothelium (BBB)   n=   841  own  79.5%  other  16.8%  enrichment  4.75x
+enrichment < 1.5x would mean the label is not supported by its markers
+NOT SUPPORTED: AC-like, NPC-like
+
+[1m=== 11. Cell-state result using only validated states ===[0m
+  WNK2      OPC-like+Dividing 12.8%   MES-like 37.8%
+  CFAP418   OPC-like+Dividing 8.5%   MES-like 17.5%
+  NKD1      OPC-like+Dividing 49.4%   MES-like 36.0%
+  TP53      OPC-like+Dividing 50.2%   MES-like 62.1%
+  IDH1      OPC-like+Dividing 33.9%   MES-like 35.5%
+
+[1m=== 12. Does the depth adjustment change the ranking? ===[0m
+  Spearman raw vs adjusted: 0.8
+  most depleted, raw     : WNK2
+  most depleted, adjusted: WNK2
+
+[1m=== DONE ===[0m
+Not checked by any of the above: no one with a biology background has reviewed this.
