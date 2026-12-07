@@ -189,19 +189,39 @@ def check_hla(data_dir, audit):
               "trust from the vaccine report and has NOT been verified")
         return
     hla = pd.read_csv(files[0])
+    # Trailing rows of the typing file are free-text notes, not alleles.
+    rows = hla[hla.get("Allele_1").notna()] if "Allele_1" in hla.columns else hla
     print(f"\n  typing file: {os.path.basename(files[0])}")
-    print(hla.to_string(index=False))
-    text = " ".join(hla.astype(str).values.ravel())
+    cols = [c for c in ("Gene", "HLA_class", "Allele_1", "Allele_2")
+            if c in rows.columns] or list(rows.columns)[:4]
+    print(rows[cols].to_string(index=False))
+    text = " ".join(str(v) for v in rows.values.ravel() if pd.notna(v))
+    checked = matched = 0
     for _, r in audit.iterrows():
-        allele = str(r["HLA"]).strip()
-        if not allele or allele.lower() == "nan":
+        raw = str(r["HLA"]).strip()
+        # Split "C*12:02, C*12:03" into alleles; skip bare class designations.
+        alleles = [a.strip().replace("HLA-", "") for a in raw.split(",")
+                   if "*" in a]
+        if not alleles:
             continue
-        stem = allele.replace("HLA-", "").split(":")[0]
-        if stem and stem not in text:
-            issue(f"peptide {r['peptide_no']}: predicted {allele} not found "
-                  f"in the typing file")
-    if not any("peptide" in i for i in ISSUES[-3:]):
-        ok("every predicted allele appears in his typing")
+        for a in alleles:
+            checked += 1
+            if a in text:
+                matched += 1
+            else:
+                issue(f"peptide {r['peptide_no']}: predicted {a} is NOT in "
+                      f"his germline typing")
+    if checked and matched == checked:
+        ok(f"all {checked} predicted class I alleles appear in his germline "
+           f"typing")
+    n_class_only = int((audit["HLA_binding?"].astype(str)
+                        .str.startswith("class only")).sum()) \
+        if "HLA_binding?" in audit.columns else 0
+    if n_class_only:
+        issue(f"{n_class_only} peptide(s) record only an HLA class, not an "
+              f"allele, so their binding prediction cannot be verified")
+    print("\n  NOTE: this is the GERMLINE type. Whether the tumour has lost "
+          "an HLA copy or its expression is a separate, unassessed question.")
 
 
 # --------------------------------------------------------------- E

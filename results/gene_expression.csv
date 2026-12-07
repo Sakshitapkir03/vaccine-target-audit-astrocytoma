@@ -1,0 +1,12 @@
+gene,tpm,rank,percentile,call
+TP53,7.0,6121,90.2,low
+PPP2R2B,19.0,2151,96.6,expressed
+RFC1,10.0,4225,93.3,expressed
+AGTPBP1,8.0,5565,91.1,low
+MT-ND4,1002.0,118,99.8,expressed
+ALS2,7.0,6077,90.3,low
+BCL11A,5.0,7927,87.4,low
+CFAP418,1.0,16633,73.5,not expressed
+WNK2,5.0,8023,87.2,low
+IDH1,14.0,3027,95.2,expressed
+NKD1,9.0,4588,92.7,low
