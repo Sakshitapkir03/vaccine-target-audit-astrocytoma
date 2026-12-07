@@ -125,3 +125,21 @@ that tumour content was not stated, and deriving a purity on that basis — was
 not caught by any check in the pipeline. The reports stating it had been
 available from the start and had not been opened. It was caught by being asked
 whether the claim had been verified.
+
+## ctDNA checked: no vaccine target is tracked longitudinally
+
+`ctdna_variants_v1.0.csv` lists nine genes across its 12 rows: BRAF, BTK, MSH2,
+MYC, NF1, NTRK2, NUMB, SMO, TSC1. **None of the eleven vaccine target genes
+appears in any ctDNA assay.** The genes present are standard cancer-panel genes,
+and BRAF is consistent with the data notes' statement that the Personalis assay
+is built from the thyroid tumour.
+
+This matters because ctDNA is the only longitudinal molecular data in the case,
+spanning Dec 2023 to Oct 2026. Had a target been tracked, it would have spoken
+to whether a subclonal fraction changed under treatment.
+
+**Consequence:** the limitation "all tumour tissue is from December 2023, before
+treatment" cannot be relieved by any released data. There is no measurement of
+whether WNK2's fraction, or any other target's, changed over three years of
+chemoradiation, ivosidenib, the vaccine and pembrolizumab. This is a checked
+statement now, not an unexamined folder.
