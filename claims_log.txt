@@ -1,0 +1,67 @@
+
+[1mCLAIM 1  All sequenced tissue is from the Dec 2023 resection[0m
+  Accession S23-42259 appears in surgical pathology (12/28/2023),
+  UCSF500 (B4, 12/28/2023), BostonGene Portrait (B4, 12/28/2023),
+  BostonGene PD-L1 (B4, 12/28/2023), CeGaT (B3, 12/2023).
+  [32mPASS[0m  same accession and collection date across five reports
+
+[1mCLAIM 2  Copy number is 2 at all ten nuclear target loci[0m
+  all segments cn=2
+  [32mPASS[0m  no target sits in a gain or loss
+
+[1mCLAIM 3  WNK2 tested at all 4 draws, both arms, no response[0m
+  rows=8 all_tested=True no_response=True ever_tested_alone=False
+  [32mPASS[0m  8 rows, all tested, none responding
+  NOTE: WNK2 was never tested alone — this is a pool-level result.
+
+[1mCLAIM 4  Peptide 13 was tested alone and did not respond[0m
+  tested alone at: ['V10', 'V13'], any response alone: False
+  responded when pooled: ['V7']
+  [32mPASS[0m  tested alone, no response; its one response was pooled
+
+[1mCLAIM 5  Response counts reproduce the lab's published totals[0m
+  V3: computed (1, 1, 7)  published (1, 1, 7)
+  V7: computed (4, 2, 10)  published (4, 2, 10)
+  V10: computed (7, 2, 13)  published (7, 2, 13)
+  V13: computed (4, 1, 16)  published (4, 1, 16)
+  [32mPASS[0m  all four draws match exactly
+
+[1mCLAIM 6  All ten class I HLA predictions appear in his germline typing[0m
+  predicted alleles: ['A*02:01', 'A*24:02', 'B*18:01', 'C*12:02', 'C*12:03']
+  not in typing: none
+  [32mPASS[0m  every named allele is in his germline type
+
+[1mCLAIM 7  WNK2 subclonal at every purity the labs state (0.66-0.73)[0m
+  purity 0.66: CCF=0.439 -> subclonal
+  purity 0.70: CCF=0.414 -> subclonal
+  purity 0.73: CCF=0.397 -> subclonal
+  [32mPASS[0m  subclonal across the whole stated range
+
+[1mCLAIM 8  TPM parse is correct (sums to ~1,000,000)[0m
+  [32mPASS[0m  parse validated against the definition of TPM
+
+[1mCLAIM 9  Cell-state labels: which are supported by their own markers[0m
+NOT SUPPORTED: AC-like, NPC-like
+  (AC-like and NPC-like excluded from every cell-state claim)
+  [32mPASS[0m  label validation run and its failures respected
+
+[1mCLAIM 10  The WNK2 cell-state result uses only validated states[0m
+  OPC-like+Dividing 12.8%  vs MES-like 37.8%
+  [32mPASS[0m  computed from marker-validated states only
+
+[1mCLAIM 11  Depth adjustment does not drive the result[0m
+  most depleted raw: WNK2  adjusted: WNK2
+  [32mPASS[0m  WNK2 ranks first either way
+
+[1mCLAIM 12  Vaccine dose count and treatment dates[0m
+  [33mUNVERIFIABLE[0m  DROPPED: dose count feeds no finding and is not claimed anywhere
+
+[1mCLAIM 13  Clinical facts (MGMT, progression status, treatment list)[0m
+  [33mUNVERIFIABLE[0m  DROPPED: clinical facts feed no finding and are not claimed anywhere
+
+[1mCLAIM 14  Biological interpretation reviewed[0m
+  [33mUNVERIFIABLE[0m  no one with biology training has reviewed any of this
+
+[1m11 PASS   0 FAIL   3 UNVERIFIABLE[0m
+UNVERIFIABLE 12 and 13 are claims removed from every write-up, not open gaps.
+UNVERIFIABLE 14 is the one real gap: the interpretation is unreviewed.
