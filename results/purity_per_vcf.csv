@@ -1,0 +1,7 @@
+vcf,marker,vaf,implied_purity,basis
+Somatic-SNV-indel_BostonGene-exome_tissue-2023-12_PASS_VEP.vcf,ATRX,0.68,0.68,"X-linked, male: hemizygous, no wild-type allele"
+Somatic-SNV-indel_BostonGene-exome_tissue-2023-12_PASS_VEP.vcf,TP53,0.599,0.599,copy-neutral LOH of 17p; wild-type allele lost
+Somatic-SNV-indel_BostonGene-exome_tissue-2023-12_PASS_VEP.vcf,IDH1,0.288,0.576,"heterozygous, chr2 not among the reported losses"
+Somatic-SNV-indel_CeGaT-exome_tissue-2023-12_PASS.vcf,ATRX,0.716,0.716,"X-linked, male: hemizygous, no wild-type allele"
+Somatic-SNV-indel_CeGaT-exome_tissue-2023-12_PASS.vcf,TP53,0.688,0.688,copy-neutral LOH of 17p; wild-type allele lost
+Somatic-SNV-indel_CeGaT-exome_tissue-2023-12_PASS.vcf,IDH1,0.208,0.416,"heterozygous, chr2 not among the reported losses"

@@ -1,0 +1,19 @@
+peptide_no,gene,protein_change,p=0.7,p=0.76,p=0.8,p=0.84,CCF@0.7,CCF@0.76,CCF@0.8,CCF@0.84,stability,calls_seen
+1,TP53,p.R273C,clonal,clonal,clonal,clonal,0.98,0.9,0.86,0.82,ROBUST,clonal
+2,PPP2R2B,p.V293I,uncertain,clonal,clonal,clonal,0.61,1.12,1.06,1.01,FRAGILE,"clonal, uncertain"
+3,RFC1,p.A980T,uncertain,uncertain,clonal,clonal,0.63,0.58,1.11,1.06,FRAGILE,"clonal, uncertain"
+4,AGTPBP1,p.S330T,clonal,clonal,clonal,uncertain,0.93,0.86,0.81,0.77,FRAGILE,"clonal, uncertain"
+5,MT-ND4,p.G146S,unknown,unknown,unknown,unknown,,,,,ROBUST,unknown
+6,ALS2,p.E76D,clonal,clonal,clonal,clonal,1.04,0.96,0.91,0.87,ROBUST,clonal
+7,BCL11A,p.R335Q,uncertain,uncertain,clonal,clonal,0.63,0.58,1.11,1.05,FRAGILE,"clonal, uncertain"
+8,CFAP418,p.K102E,subclonal,subclonal,subclonal,subclonal,0.49,0.45,0.43,0.41,ROBUST,subclonal
+9,MT-ND4,p.G146S,unknown,unknown,unknown,unknown,,,,,ROBUST,unknown
+10,WNK2,p.P802A,uncertain,subclonal,subclonal,subclonal,0.5,0.46,0.44,0.42,FRAGILE,"subclonal, uncertain"
+11,IDH1,p.R132H,clonal,uncertain,uncertain,uncertain,0.82,0.76,0.72,0.69,FRAGILE,"clonal, uncertain"
+12,BCL11A,p.R335Q,uncertain,uncertain,clonal,clonal,0.63,0.58,1.11,1.05,FRAGILE,"clonal, uncertain"
+13,RFC1,p.A980T,uncertain,uncertain,clonal,clonal,0.63,0.58,1.11,1.06,FRAGILE,"clonal, uncertain"
+14,AGTPBP1,p.S330T,clonal,clonal,clonal,uncertain,0.93,0.86,0.81,0.77,FRAGILE,"clonal, uncertain"
+15,PPP2R2B,p.V293I,uncertain,clonal,clonal,clonal,0.61,1.12,1.06,1.01,FRAGILE,"clonal, uncertain"
+16,ALS2,p.E76D,clonal,clonal,clonal,clonal,1.04,0.96,0.91,0.87,ROBUST,clonal
+17,NKD1,p.R288H,uncertain,subclonal,subclonal,subclonal,0.5,0.46,0.44,0.42,FRAGILE,"subclonal, uncertain"
+18,MT-ND4,p.G146S,unknown,unknown,unknown,unknown,,,,,ROBUST,unknown
