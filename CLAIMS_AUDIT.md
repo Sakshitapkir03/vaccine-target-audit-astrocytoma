@@ -143,3 +143,59 @@ treatment" cannot be relieved by any released data. There is no measurement of
 whether WNK2's fraction, or any other target's, changed over three years of
 chemoradiation, ivosidenib, the vaccine and pembrolizumab. This is a checked
 statement now, not an unexamined folder.
+
+## Thresholds checked against published practice
+
+The clonal/subclonal cutoffs were set in advance but had not been compared with
+how the field defines them. They have now been.
+
+**Published practice is binary**: clonal above a threshold, subclonal
+otherwise, with thresholds of 0.75-0.95. A melanoma study defines a mutation as
+subclonal if its CCF is below 0.8, with a sensitivity analysis supporting that
+cutoff. A pan-cancer TCGA analysis classifies a mutation as clonal if the upper
+bound of the 95% CCF confidence interval is >= 1, subclonal otherwise. A
+clonal-neoantigen patent uses a CCF 95% confidence interval >= 0.75.
+
+**The 0.80 clonal threshold used here matches that practice. The additional
+0.50 subclonal threshold does not** — it was invented for this analysis and
+creates an "uncertain" band that published work does not use. It is more
+conservative than standard, not less.
+
+**Consequence.** Under the standard convention (subclonal = CCF < 0.80), at the
+lab-stated purity of 0.66, three targets are subclonal: WNK2 (0.439),
+CFAP418 (0.518) and NKD1 (0.533). Under the stricter three-band scheme used
+earlier, only WNK2 is. Both are reported. WNK2 is the most extreme of the three
+and the only one subclonal under either convention at every purity tested.
+
+## Full call sets checked by coordinate
+
+The brief asks for both labs' full somatic call sets. BostonGene's all-calls
+file carries no VEP annotation, so gene-symbol lookup fails on it; the targets
+were looked up by genomic coordinate instead.
+
+All three low-fraction targets are PASS in BostonGene's full call set with the
+same allele fractions as in the PASS set:
+
+| Target | Coordinate | FILTER | Alt / depth | VAF |
+|---|---|---|---|---|
+| WNK2 | chr9:93258952 | PASS | 86 / 621 | 0.145 |
+| CFAP418 | chr8:95260472 | PASS | 82 / 465 | 0.171 |
+| NKD1 | chr16:50633231 | PASS | 118 / 695 | 0.176 |
+
+Nothing relevant to these targets was filtered out, so the full sets add no
+information beyond the PASS sets here. A checked statement, not an assumption.
+
+## Observations 3 and 4, restated to claim only what is shown
+
+**Previously:** "Eight peptides were never binding-predicted."
+**Now:** The released monitoring data records only "HLA class II" for eight of
+eighteen peptides, with no allele named. CeGaT's documented method uses class I
+typing and three class I prediction tools; its class II peptides are described
+as designed by length and allele frequency. CeGaT's full neoepitope table was
+requested and has not been released, so what it contains is unknown.
+
+**Previously:** "One recorded response probably belongs to a different peptide."
+**Now:** RFC1 peptide 13 responded once, at V7, pooled with peptides 14 and 17.
+Tested alone at V10 and V13 it showed no response; both those draws carry the
+lab's low-sensitivity flag. Peptide 3, the same mutation, showed none at any
+draw.
