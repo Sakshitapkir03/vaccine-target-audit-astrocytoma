@@ -49,7 +49,7 @@ fraction.
 ```bash
 pip install -r requirements.txt
 
-python tests/test_pipeline.py          # 72 tests, no patient data needed
+python tests/test_pipeline.py          # 71 tests, no patient data needed
 ./verify_all.sh                        # full pipeline, documented order
 ./verify_claims.sh                     # each claim against its source file
 ```
@@ -126,7 +126,7 @@ peptide-specific (the peptide was alone in its pool) and pool-shared.
 
 ## What was checked
 
-72 tests build inputs from a known purity, copy number and multiplicity via an
+71 tests build inputs from a known purity, copy number and multiplicity via an
 independent forward model and confirm the pipeline recovers them — covering
 diploid, hemizygous, copy-neutral LOH and gained regions, and confirming that a
 call in the right gene at the wrong position is refused rather than scored.

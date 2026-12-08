@@ -72,7 +72,7 @@ purity, not sequential steps. They agree, which is the point.
 
 ## 4. Testing methodology
 
-**Unit tests on a forward model (72 tests).** The arithmetic is not tested by
+**Unit tests on a forward model (71 tests).** The arithmetic is not tested by
 asserting on recorded outputs. Each case builds a VAF from a known purity, copy
 number and multiplicity using an independent forward model written in the test,
 then checks the pipeline recovers the input. Covered: diploid heterozygous,

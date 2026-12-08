@@ -110,7 +110,7 @@ never mixed in one table.
 
 ## Verification
 
-72 tests build inputs from a known purity, copy number and multiplicity via an
+71 tests build inputs from a known purity, copy number and multiplicity via an
 independent forward model and check the pipeline recovers them: diploid, hemizygous,
 CN-LOH and gained regions; subclonal targets at known CCF; mitochondrial variants left
 unscored; the tumour-versus-normal VCF column read correctly in either sample order;

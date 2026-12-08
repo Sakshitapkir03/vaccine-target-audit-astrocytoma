@@ -3,7 +3,7 @@
 set -u
 P() { printf "\n\033[1m=== %s ===\033[0m\n" "$1"; }
 
-P "1. Arithmetic: 72 tests against synthetic tumours of known composition"
+P "1. Arithmetic: 71 tests against synthetic tumours of known composition"
 python tests/test_pipeline.py 2>&1 | tail -3
 
 P "2. Purity stated by each lab (read from the reports, not derived)"
